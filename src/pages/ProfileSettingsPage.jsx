@@ -16,6 +16,7 @@ import {
   Switch,
   TextField,
   Typography,
+  useTheme,
 } from '@mui/material';
 import { Bell, KeyRound, LogOut, Save, Shield, UserCheck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -24,6 +25,8 @@ import { useApp } from '../context/AppContext';
 
 export default function ProfileSettingsPage() {
   const navigate = useNavigate();
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
   const {
     user,
     updateUserProfile,
@@ -98,21 +101,26 @@ export default function ProfileSettingsPage() {
                     height: 76,
                     mx: 'auto',
                     mb: 2,
-                    bgcolor: '#14243A',
+                    bgcolor: isDark ? '#2563EB' : '#14243A',
+                    color: '#FFFFFF',
                     fontSize: '1.5rem',
                     fontWeight: 700,
                   }}
                 >
                   {initials || 'CA'}
                 </Avatar>
-                <Typography variant="h6" color="#14243A">
+                <Typography variant="h6" color={theme.palette.custom.heading}>
                   {user.fullName}
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
                   {user.email}
                 </Typography>
                 <Box sx={{ mt: 1.5, display: 'flex', justifyContent: 'center', gap: 1 }}>
-                  <Chip label={user.role} size="small" sx={{ bgcolor: '#EFF6FF', color: '#1D4ED8' }} />
+                  <Chip
+                    label={user.role}
+                    size="small"
+                    sx={{ bgcolor: theme.palette.custom.infoBg, color: theme.palette.custom.accentBlue }}
+                  />
                   <Chip label={`Member ${user.memberSince}`} size="small" variant="outlined" />
                 </Box>
 
@@ -139,7 +147,7 @@ export default function ProfileSettingsPage() {
                     <Typography variant="caption" color="text.secondary">
                       Auth Status
                     </Typography>
-                    <Typography variant="caption" fontWeight={600} color="#059669">
+                    <Typography variant="caption" fontWeight={600} color={theme.palette.custom.successText}>
                       Demo Session Active
                     </Typography>
                   </Box>
@@ -150,8 +158,8 @@ export default function ProfileSettingsPage() {
             <Card>
               <CardContent sx={{ p: 3 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, mb: 2 }}>
-                  <Shield size={19} color="#14243A" />
-                  <Typography variant="h6" fontSize="1.02rem" color="#14243A">
+                  <Shield size={19} color={theme.palette.custom.heading} />
+                  <Typography variant="h6" fontSize="1.02rem" color={theme.palette.custom.heading}>
                     Security & Session
                   </Typography>
                 </Box>
@@ -184,13 +192,7 @@ export default function ProfileSettingsPage() {
                     Change Password
                   </Button>
 
-                  <Button
-                    variant="outlined"
-                    color="error"
-                    fullWidth
-                    startIcon={<LogOut size={16} />}
-                    onClick={handleLogout}
-                  >
+                  <Button variant="outlined" color="error" fullWidth startIcon={<LogOut size={16} />} onClick={handleLogout}>
                     Sign Out of Session
                   </Button>
                 </Box>
@@ -205,8 +207,8 @@ export default function ProfileSettingsPage() {
             <Card>
               <CardContent sx={{ p: 3.5 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, mb: 1 }}>
-                  <UserCheck size={20} color="#2563EB" />
-                  <Typography variant="h6" color="#14243A">
+                  <UserCheck size={20} color={theme.palette.custom.accentBlue} />
+                  <Typography variant="h6" color={theme.palette.custom.heading}>
                     Edit Profile Information
                   </Typography>
                 </Box>
@@ -280,7 +282,7 @@ export default function ProfileSettingsPage() {
               <CardContent sx={{ p: 3.5 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, mb: 1 }}>
                   <Bell size={20} color="#14B8A6" />
-                  <Typography variant="h6" color="#14243A">
+                  <Typography variant="h6" color={theme.palette.custom.heading}>
                     Notification Preferences
                   </Typography>
                 </Box>
@@ -320,12 +322,13 @@ export default function ProfileSettingsPage() {
                         gap: 2,
                         p: 1.75,
                         borderRadius: '8px',
-                        bgcolor: '#F8FAFC',
-                        border: '1px solid #E2E8F0',
+                        bgcolor: theme.palette.custom.surfaceSubtle,
+                        border: '1px solid',
+                        borderColor: 'divider',
                       }}
                     >
                       <Box>
-                        <Typography variant="body2" fontWeight={600} color="#1E293B">
+                        <Typography variant="body2" fontWeight={600} color="text.primary">
                           {pref.title}
                         </Typography>
                         <Typography variant="caption" color="text.secondary">
@@ -347,7 +350,7 @@ export default function ProfileSettingsPage() {
 
       {/* Change Password Modal */}
       <Dialog open={pwdDialogOpen} onClose={() => setPwdDialogOpen(false)} maxWidth="xs" fullWidth>
-        <DialogTitle sx={{ fontWeight: 700, color: '#14243A' }}>
+        <DialogTitle sx={{ fontWeight: 700, color: theme.palette.custom.heading }}>
           Change Password (Demo)
         </DialogTitle>
         <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2, pt: '12px !important' }}>

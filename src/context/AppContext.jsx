@@ -7,7 +7,22 @@ import {
 
 const AppContext = createContext(null);
 
+const THEME_STORAGE_KEY = 'creditai-theme-mode';
+
+function getInitialThemeMode() {
+  try {
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'light' || saved === 'dark') {
+      return saved;
+    }
+  } catch {
+    // Ignore storage access errors
+  }
+  return 'dark';
+}
+
 export function AppProvider({ children }) {
+  const [themeMode, setThemeMode] = useState(getInitialThemeMode);
   const [user, setUser] = useState(INITIAL_USER_PROFILE);
   const [isAuthenticated, setIsAuthenticated] = useState(true);
   const [assessments, setAssessments] = useState(INITIAL_ASSESSMENTS);
@@ -15,6 +30,18 @@ export function AppProvider({ children }) {
   const [notificationPrefs, setNotificationPrefs] = useState(INITIAL_NOTIFICATION_PREFS);
   const [twoFactorPlanned, setTwoFactorPlanned] = useState(false);
   const [snackbar, setSnackbar] = useState({ open: false, message: '', severity: 'info' });
+
+  const toggleThemeMode = () => {
+    setThemeMode((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  };
 
   const showToast = (message, severity = 'success') => {
     setSnackbar({ open: true, message, severity });
@@ -68,16 +95,15 @@ export function AppProvider({ children }) {
   };
 
   const updateNotificationPrefs = (key) => {
-    setNotificationPrefs((prev) => {
-      const next = { ...prev, [key]: !prev[key] };
-      return next;
-    });
+    setNotificationPrefs((prev) => ({ ...prev, [key]: !prev[key] }));
     showToast('Notification preference updated.', 'info');
   };
 
   return (
     <AppContext.Provider
       value={{
+        themeMode,
+        toggleThemeMode,
         user,
         isAuthenticated,
         assessments,

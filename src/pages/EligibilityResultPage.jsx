@@ -13,6 +13,7 @@ import {
   Divider,
   Grid,
   Typography,
+  useTheme,
 } from '@mui/material';
 import {
   AlertTriangle,
@@ -43,6 +44,8 @@ import { useApp } from '../context/AppContext';
 
 export default function EligibilityResultPage() {
   const navigate = useNavigate();
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
   const { latestResult, assessments, setLatestResult, showToast } = useApp();
   const [reportDialogOpen, setReportDialogOpen] = useState(false);
 
@@ -55,7 +58,7 @@ export default function EligibilityResultPage() {
       <AppShell title="Eligibility Result" subtitle="Detailed credit readiness breakdown">
         <Card sx={{ maxWidth: 640, mx: 'auto', mt: 4 }}>
           <CardContent sx={{ p: 4, textAlign: 'center' }}>
-            <Typography variant="h5" color="#14243A" sx={{ mb: 1 }}>
+            <Typography variant="h5" color={theme.palette.custom.heading} sx={{ mb: 1 }}>
               No Assessment Selected
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
@@ -130,15 +133,15 @@ export default function EligibilityResultPage() {
           icon={<FlaskConical size={20} />}
           sx={{
             borderRadius: '10px',
-            border: '1px solid #FDE68A',
-            bgcolor: '#FFFBEB',
-            color: '#78350F',
+            border: `1px solid ${theme.palette.custom.warningBorder}`,
+            bgcolor: theme.palette.custom.warningBg,
+            color: theme.palette.custom.warningText,
           }}
         >
           <Typography variant="subtitle2" fontWeight={700}>
             Frontend Demonstration Result — Not an Official Financial Decision
           </Typography>
-          <Typography variant="caption" display="block" sx={{ mt: 0.25, color: '#92400E' }}>
+          <Typography variant="caption" display="block" sx={{ mt: 0.25, color: theme.palette.custom.warningSubtext }}>
             {result.disclaimer}
           </Typography>
         </Alert>
@@ -159,7 +162,11 @@ export default function EligibilityResultPage() {
               >
                 <Box sx={{ display: 'flex', gap: 1, mb: 2 }}>
                   <Chip label={result.id} size="small" variant="outlined" />
-                  <Chip label="Demo Estimate" size="small" sx={{ bgcolor: '#EFF6FF', color: '#1D4ED8' }} />
+                  <Chip
+                    label="Demo Estimate"
+                    size="small"
+                    sx={{ bgcolor: theme.palette.custom.infoBg, color: theme.palette.custom.accentBlue }}
+                  />
                 </Box>
 
                 <ScoreGauge percentage={result.probability} status={result.status} />
@@ -191,11 +198,7 @@ export default function EligibilityResultPage() {
                   >
                     New Assessment
                   </Button>
-                  <Button
-                    variant="text"
-                    startIcon={<History size={16} />}
-                    onClick={() => navigate('/history')}
-                  >
+                  <Button variant="text" startIcon={<History size={16} />} onClick={() => navigate('/history')}>
                     History
                   </Button>
                 </Box>
@@ -206,7 +209,7 @@ export default function EligibilityResultPage() {
           <Grid size={{ xs: 12, lg: 7 }}>
             <Card sx={{ height: '100%' }}>
               <CardContent sx={{ p: 3 }}>
-                <Typography variant="h6" sx={{ color: '#14243A', fontSize: '1.05rem' }}>
+                <Typography variant="h6" sx={{ color: theme.palette.custom.heading, fontSize: '1.05rem' }}>
                   Key Factor Influence Breakdown
                 </Typography>
                 <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 2.5 }}>
@@ -220,21 +223,28 @@ export default function EligibilityResultPage() {
                       data={result.factorImpacts || []}
                       margin={{ top: 4, right: 24, left: 32, bottom: 4 }}
                     >
-                      <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" horizontal={false} />
-                      <XAxis type="number" tick={{ fill: '#64748B', fontSize: 12 }} />
+                      <CartesianGrid strokeDasharray="3 3" stroke={theme.palette.custom.chartGrid} horizontal={false} />
+                      <XAxis type="number" tick={{ fill: theme.palette.custom.chartTick, fontSize: 12 }} />
                       <YAxis
                         type="category"
                         dataKey="factor"
                         width={135}
-                        tick={{ fill: '#1E293B', fontSize: 12, fontWeight: 500 }}
+                        tick={{ fill: theme.palette.text.primary, fontSize: 12, fontWeight: 500 }}
                       />
-                      <ReferenceLine x={0} stroke="#94A3B8" />
-                      <RechartsTooltip />
+                      <ReferenceLine x={0} stroke={theme.palette.text.secondary} />
+                      <RechartsTooltip
+                        contentStyle={{
+                          borderRadius: 8,
+                          backgroundColor: isDark ? '#162338' : '#FFFFFF',
+                          border: `1px solid ${theme.palette.custom.border}`,
+                          color: theme.palette.text.primary,
+                        }}
+                      />
                       <Bar dataKey="impact" name="Score Impact" radius={[4, 4, 4, 4]}>
                         {(result.factorImpacts || []).map((entry) => (
                           <Cell
                             key={entry.factor}
-                            fill={entry.impact >= 0 ? '#059669' : '#DC2626'}
+                            fill={entry.impact >= 0 ? (isDark ? '#10B981' : '#059669') : isDark ? '#EF4444' : '#DC2626'}
                           />
                         ))}
                       </Bar>
@@ -252,8 +262,8 @@ export default function EligibilityResultPage() {
             <Card sx={{ height: '100%' }}>
               <CardContent sx={{ p: 3 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, mb: 2 }}>
-                  <CheckCircle2 size={20} color="#059669" />
-                  <Typography variant="h6" sx={{ color: '#14243A', fontSize: '1.05rem' }}>
+                  <CheckCircle2 size={20} color={isDark ? '#10B981' : '#059669'} />
+                  <Typography variant="h6" sx={{ color: theme.palette.custom.heading, fontSize: '1.05rem' }}>
                     Positive Factors
                   </Typography>
                 </Box>
@@ -264,14 +274,14 @@ export default function EligibilityResultPage() {
                       sx={{
                         p: 2,
                         borderRadius: '8px',
-                        bgcolor: '#ECFDF5',
-                        border: '1px solid #A7F3D0',
+                        bgcolor: theme.palette.custom.successBg,
+                        border: `1px solid ${theme.palette.custom.successBorder}`,
                       }}
                     >
-                      <Typography variant="subtitle2" fontWeight={700} color="#065F46">
+                      <Typography variant="subtitle2" fontWeight={700} color={theme.palette.custom.successText}>
                         {item.title}
                       </Typography>
-                      <Typography variant="body2" sx={{ color: '#047857', mt: 0.4, fontSize: '0.84rem' }}>
+                      <Typography variant="body2" sx={{ color: theme.palette.custom.successSubtext, mt: 0.4, fontSize: '0.84rem' }}>
                         {item.detail}
                       </Typography>
                     </Box>
@@ -285,8 +295,8 @@ export default function EligibilityResultPage() {
             <Card sx={{ height: '100%' }}>
               <CardContent sx={{ p: 3 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, mb: 2 }}>
-                  <AlertTriangle size={20} color="#D97706" />
-                  <Typography variant="h6" sx={{ color: '#14243A', fontSize: '1.05rem' }}>
+                  <AlertTriangle size={20} color={isDark ? '#F59E0B' : '#D97706'} />
+                  <Typography variant="h6" sx={{ color: theme.palette.custom.heading, fontSize: '1.05rem' }}>
                     Areas Affecting Eligibility
                   </Typography>
                 </Box>
@@ -297,14 +307,14 @@ export default function EligibilityResultPage() {
                       sx={{
                         p: 2,
                         borderRadius: '8px',
-                        bgcolor: '#FFFBEB',
-                        border: '1px solid #FDE68A',
+                        bgcolor: theme.palette.custom.warningBg,
+                        border: `1px solid ${theme.palette.custom.warningBorder}`,
                       }}
                     >
-                      <Typography variant="subtitle2" fontWeight={700} color="#92400E">
+                      <Typography variant="subtitle2" fontWeight={700} color={theme.palette.custom.warningText}>
                         {item.title}
                       </Typography>
-                      <Typography variant="body2" sx={{ color: '#B45309', mt: 0.4, fontSize: '0.84rem' }}>
+                      <Typography variant="body2" sx={{ color: theme.palette.custom.warningSubtext, mt: 0.4, fontSize: '0.84rem' }}>
                         {item.detail}
                       </Typography>
                     </Box>
@@ -321,8 +331,8 @@ export default function EligibilityResultPage() {
             <Card sx={{ height: '100%' }}>
               <CardContent sx={{ p: 3 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, mb: 2 }}>
-                  <Lightbulb size={20} color="#2563EB" />
-                  <Typography variant="h6" sx={{ color: '#14243A', fontSize: '1.05rem' }}>
+                  <Lightbulb size={20} color={theme.palette.custom.accentBlue} />
+                  <Typography variant="h6" sx={{ color: theme.palette.custom.heading, fontSize: '1.05rem' }}>
                     Personalized Improvement Suggestions
                   </Typography>
                 </Box>
@@ -335,8 +345,9 @@ export default function EligibilityResultPage() {
                         gap: 1.5,
                         p: 1.75,
                         borderRadius: '8px',
-                        bgcolor: '#F8FAFC',
-                        border: '1px solid #E2E8F0',
+                        bgcolor: theme.palette.custom.surfaceSubtle,
+                        border: '1px solid',
+                        borderColor: 'divider',
                       }}
                     >
                       <Box
@@ -344,7 +355,7 @@ export default function EligibilityResultPage() {
                           width: 24,
                           height: 24,
                           borderRadius: '6px',
-                          bgcolor: '#14243A',
+                          bgcolor: isDark ? '#2563EB' : '#14243A',
                           color: '#FFFFFF',
                           fontSize: '0.75rem',
                           fontWeight: 700,
@@ -356,7 +367,7 @@ export default function EligibilityResultPage() {
                       >
                         {index + 1}
                       </Box>
-                      <Typography variant="body2" color="#334155" sx={{ lineHeight: 1.6 }}>
+                      <Typography variant="body2" color="text.primary" sx={{ lineHeight: 1.6 }}>
                         {tip}
                       </Typography>
                     </Box>
@@ -370,8 +381,8 @@ export default function EligibilityResultPage() {
             <Card sx={{ height: '100%' }}>
               <CardContent sx={{ p: 3 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, mb: 2 }}>
-                  <User size={20} color="#14243A" />
-                  <Typography variant="h6" sx={{ color: '#14243A', fontSize: '1.05rem' }}>
+                  <User size={20} color={theme.palette.custom.heading} />
+                  <Typography variant="h6" sx={{ color: theme.palette.custom.heading, fontSize: '1.05rem' }}>
                     Applicant Information Summary
                   </Typography>
                 </Box>
@@ -393,7 +404,7 @@ export default function EligibilityResultPage() {
                       <Typography variant="caption" color="text.secondary" display="block">
                         {k}
                       </Typography>
-                      <Typography variant="body2" fontWeight={600} color="#1E293B">
+                      <Typography variant="body2" fontWeight={600} color="text.primary">
                         {v}
                       </Typography>
                     </Grid>
@@ -407,7 +418,7 @@ export default function EligibilityResultPage() {
 
       {/* Download Report Preview Dialog */}
       <Dialog open={reportDialogOpen} onClose={() => setReportDialogOpen(false)} maxWidth="xs" fullWidth>
-        <DialogTitle sx={{ fontWeight: 700, color: '#14243A' }}>
+        <DialogTitle sx={{ fontWeight: 700, color: theme.palette.custom.heading }}>
           Download Demo Eligibility Report
         </DialogTitle>
         <DialogContent>

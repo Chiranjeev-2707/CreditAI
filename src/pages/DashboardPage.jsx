@@ -14,6 +14,7 @@ import {
   TableHead,
   TableRow,
   Typography,
+  useTheme,
 } from '@mui/material';
 import {
   ArrowRight,
@@ -47,6 +48,8 @@ import { MONTHLY_ACTIVITY_DATA } from '../data/mockData';
 
 export default function DashboardPage() {
   const navigate = useNavigate();
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
   const { user, assessments, selectResultById } = useApp();
 
   const totalCount = assessments.length;
@@ -58,9 +61,9 @@ export default function DashboardPage() {
     : 0;
 
   const pieData = [
-    { name: 'Likely Approved', value: approvedCount, color: '#059669' },
-    { name: 'Needs Improvement', value: reviewCount, color: '#D97706' },
-    { name: 'Likely Rejected', value: rejectedCount, color: '#DC2626' },
+    { name: 'Likely Approved', value: approvedCount, color: isDark ? '#10B981' : '#059669' },
+    { name: 'Needs Improvement', value: reviewCount, color: isDark ? '#F59E0B' : '#D97706' },
+    { name: 'Likely Rejected', value: rejectedCount, color: isDark ? '#EF4444' : '#DC2626' },
   ].filter((d) => d.value > 0);
 
   const kpiCards = [
@@ -69,38 +72,46 @@ export default function DashboardPage() {
       value: totalCount,
       hint: 'Sample + local session runs',
       icon: ClipboardList,
-      accent: '#2563EB',
-      bg: '#EFF6FF',
+      accent: theme.palette.custom.accentBlue,
+      bg: theme.palette.custom.infoBg,
     },
     {
       label: 'Approved Predictions',
       value: approvedCount,
       hint: 'Demo score ≥ 72%',
       icon: CheckCircle2,
-      accent: '#059669',
-      bg: '#ECFDF5',
+      accent: theme.palette.custom.successText,
+      bg: theme.palette.custom.successBg,
     },
     {
       label: 'Needs Improvement',
       value: reviewCount,
       hint: 'Pending / borderline review',
       icon: Clock,
-      accent: '#D97706',
-      bg: '#FFFBEB',
+      accent: theme.palette.custom.warningText,
+      bg: theme.palette.custom.warningBg,
     },
     {
       label: 'Rejected Predictions',
       value: rejectedCount,
       hint: 'Demo score < 48%',
       icon: XCircle,
-      accent: '#DC2626',
-      bg: '#FEF2F2',
+      accent: theme.palette.custom.errorText,
+      bg: theme.palette.custom.errorBg,
     },
   ];
 
   const handleOpenReport = (id) => {
     selectResultById(id);
     navigate('/result');
+  };
+
+  const tooltipStyle = {
+    borderRadius: 8,
+    backgroundColor: isDark ? '#162338' : '#FFFFFF',
+    border: `1px solid ${theme.palette.custom.border}`,
+    color: theme.palette.text.primary,
+    boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
   };
 
   return (
@@ -110,7 +121,13 @@ export default function DashboardPage() {
     >
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
         {/* Welcome Header */}
-        <Card sx={{ bgcolor: '#14243A', color: '#FFFFFF', border: 'none' }}>
+        <Card
+          sx={{
+            bgcolor: isDark ? '#142238' : '#14243A',
+            color: '#FFFFFF',
+            border: isDark ? `1px solid ${theme.palette.custom.borderStrong}` : 'none',
+          }}
+        >
           <CardContent
             sx={{
               p: { xs: 2.5, sm: 3.5 },
@@ -182,7 +199,7 @@ export default function DashboardPage() {
                 <Card sx={{ height: '100%' }}>
                   <CardContent sx={{ p: 2.5 }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.75 }}>
-                      <Typography variant="body2" sx={{ color: '#64748B', fontWeight: 600 }}>
+                      <Typography variant="body2" sx={{ color: 'text.secondary', fontWeight: 600 }}>
                         {kpi.label}
                       </Typography>
                       <Box
@@ -206,13 +223,13 @@ export default function DashboardPage() {
                         fontFamily: "'Manrope', sans-serif",
                         fontSize: '2rem',
                         fontWeight: 800,
-                        color: '#14243A',
+                        color: theme.palette.custom.heading,
                         lineHeight: 1.1,
                       }}
                     >
                       {kpi.value}
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#64748B', display: 'block', mt: 0.75 }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', display: 'block', mt: 0.75 }}>
                       {kpi.hint}
                     </Typography>
                   </CardContent>
@@ -229,10 +246,10 @@ export default function DashboardPage() {
               <CardContent sx={{ p: 3 }}>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 2.5, flexWrap: 'wrap', gap: 1 }}>
                   <Box>
-                    <Typography variant="h6" sx={{ color: '#14243A', fontSize: '1.05rem' }}>
+                    <Typography variant="h6" sx={{ color: theme.palette.custom.heading, fontSize: '1.05rem' }}>
                       Monthly Assessment Activity
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#64748B' }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary' }}>
                       Sample 6-month trend of simulated assessment outcomes
                     </Typography>
                   </Box>
@@ -244,29 +261,23 @@ export default function DashboardPage() {
                     <AreaChart data={MONTHLY_ACTIVITY_DATA} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
                       <defs>
                         <linearGradient id="approvedGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#2563EB" stopOpacity={0.22} />
-                          <stop offset="95%" stopColor="#2563EB" stopOpacity={0.01} />
+                          <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.28} />
+                          <stop offset="95%" stopColor="#3B82F6" stopOpacity={0.01} />
                         </linearGradient>
                         <linearGradient id="reviewGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#14B8A6" stopOpacity={0.2} />
+                          <stop offset="5%" stopColor="#14B8A6" stopOpacity={0.24} />
                           <stop offset="95%" stopColor="#14B8A6" stopOpacity={0.01} />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                      <XAxis dataKey="month" tick={{ fill: '#64748B', fontSize: 12 }} axisLine={false} tickLine={false} />
-                      <YAxis tick={{ fill: '#64748B', fontSize: 12 }} axisLine={false} tickLine={false} />
-                      <RechartsTooltip
-                        contentStyle={{
-                          borderRadius: 8,
-                          border: '1px solid #E2E8F0',
-                          boxShadow: '0 4px 12px rgba(15,23,42,0.08)',
-                        }}
-                      />
+                      <CartesianGrid strokeDasharray="3 3" stroke={theme.palette.custom.chartGrid} vertical={false} />
+                      <XAxis dataKey="month" tick={{ fill: theme.palette.custom.chartTick, fontSize: 12 }} axisLine={false} tickLine={false} />
+                      <YAxis tick={{ fill: theme.palette.custom.chartTick, fontSize: 12 }} axisLine={false} tickLine={false} />
+                      <RechartsTooltip contentStyle={tooltipStyle} />
                       <Area
                         type="monotone"
                         dataKey="approved"
                         name="Likely Approved"
-                        stroke="#2563EB"
+                        stroke="#3B82F6"
                         strokeWidth={2.5}
                         fill="url(#approvedGrad)"
                       />
@@ -288,10 +299,10 @@ export default function DashboardPage() {
           <Grid size={{ xs: 12, lg: 4 }}>
             <Card sx={{ height: '100%' }}>
               <CardContent sx={{ p: 3, display: 'flex', flexDirection: 'column', height: '100%' }}>
-                <Typography variant="h6" sx={{ color: '#14243A', fontSize: '1.05rem' }}>
+                <Typography variant="h6" sx={{ color: theme.palette.custom.heading, fontSize: '1.05rem' }}>
                   Approval Probability Split
                 </Typography>
-                <Typography variant="caption" sx={{ color: '#64748B', mb: 1.5 }}>
+                <Typography variant="caption" sx={{ color: 'text.secondary', mb: 1.5 }}>
                   Avg. likelihood across {totalCount} assessments: <strong>{avgLikelihood}%</strong>
                 </Typography>
 
@@ -307,12 +318,13 @@ export default function DashboardPage() {
                         innerRadius={54}
                         outerRadius={78}
                         paddingAngle={3}
+                        stroke="none"
                       >
                         {pieData.map((entry) => (
                           <Cell key={entry.name} fill={entry.color} />
                         ))}
                       </Pie>
-                      <RechartsTooltip />
+                      <RechartsTooltip contentStyle={tooltipStyle} />
                     </PieChart>
                   </ResponsiveContainer>
                   <Box
@@ -326,10 +338,10 @@ export default function DashboardPage() {
                       pointerEvents: 'none',
                     }}
                   >
-                    <Typography className="tabular-nums" variant="h5" sx={{ fontWeight: 800, color: '#14243A' }}>
+                    <Typography className="tabular-nums" variant="h5" sx={{ fontWeight: 800, color: theme.palette.custom.heading }}>
                       {avgLikelihood}%
                     </Typography>
-                    <Typography variant="caption" sx={{ color: '#64748B', fontSize: '0.68rem' }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontSize: '0.68rem' }}>
                       Avg. Demo
                     </Typography>
                   </Box>
@@ -343,7 +355,7 @@ export default function DashboardPage() {
                     >
                       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                         <Box sx={{ width: 10, height: 10, borderRadius: '3px', bgcolor: item.color }} />
-                        <Typography variant="body2" sx={{ color: '#334155' }}>
+                        <Typography variant="body2" sx={{ color: 'text.primary' }}>
                           {item.name}
                         </Typography>
                       </Box>
@@ -364,25 +376,25 @@ export default function DashboardPage() {
             <Card sx={{ height: '100%' }}>
               <CardContent sx={{ p: 3 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, mb: 2 }}>
-                  <ShieldCheck size={20} color="#2563EB" />
-                  <Typography variant="h6" sx={{ color: '#14243A', fontSize: '1.05rem' }}>
+                  <ShieldCheck size={20} color={theme.palette.custom.accentBlue} />
+                  <Typography variant="h6" sx={{ color: theme.palette.custom.heading, fontSize: '1.05rem' }}>
                     Credit Profile Overview
                   </Typography>
                 </Box>
-                <Typography variant="body2" sx={{ color: '#64748B', mb: 2.5 }}>
+                <Typography variant="body2" sx={{ color: 'text.secondary', mb: 2.5 }}>
                   Illustrative readiness indicators based on your most recent demo profile.
                 </Typography>
 
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.25 }}>
                   {[
-                    { label: 'Payment Punctuality', score: 92, color: '#059669', tag: 'Strong' },
-                    { label: 'Debt-to-Income Headroom', score: 81, color: '#2563EB', tag: 'Healthy' },
+                    { label: 'Payment Punctuality', score: 92, color: isDark ? '#10B981' : '#059669', tag: 'Strong' },
+                    { label: 'Debt-to-Income Headroom', score: 81, color: '#3B82F6', tag: 'Healthy' },
                     { label: 'Credit History Depth', score: 74, color: '#14B8A6', tag: 'Established' },
-                    { label: 'Revolving Card Load', score: 78, color: '#2563EB', tag: 'Balanced' },
+                    { label: 'Revolving Card Load', score: 78, color: '#3B82F6', tag: 'Balanced' },
                   ].map((metric) => (
                     <Box key={metric.label}>
                       <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.75 }}>
-                        <Typography variant="body2" fontWeight={600} color="#1E293B">
+                        <Typography variant="body2" fontWeight={600} color="text.primary">
                           {metric.label}
                         </Typography>
                         <Typography variant="caption" fontWeight={700} sx={{ color: metric.color }}>
@@ -395,7 +407,7 @@ export default function DashboardPage() {
                         sx={{
                           height: 7,
                           borderRadius: 4,
-                          bgcolor: '#E2E8F0',
+                          bgcolor: theme.palette.custom.border,
                           '& .MuiLinearProgress-bar': {
                             bgcolor: metric.color,
                             borderRadius: 4,
@@ -413,8 +425,8 @@ export default function DashboardPage() {
             <Card sx={{ height: '100%' }}>
               <CardContent sx={{ p: 3 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, mb: 2 }}>
-                  <Lightbulb size={20} color="#D97706" />
-                  <Typography variant="h6" sx={{ color: '#14243A', fontSize: '1.05rem' }}>
+                  <Lightbulb size={20} color={isDark ? '#FBBF24' : '#D97706'} />
+                  <Typography variant="h6" sx={{ color: theme.palette.custom.heading, fontSize: '1.05rem' }}>
                     Helpful Financial Insights
                   </Typography>
                 </Box>
@@ -439,13 +451,14 @@ export default function DashboardPage() {
                       sx={{
                         p: 1.75,
                         borderRadius: '8px',
-                        bgcolor: '#F8FAFC',
-                        border: '1px solid #E2E8F0',
+                        bgcolor: theme.palette.custom.surfaceSubtle,
+                        border: '1px solid',
+                        borderColor: 'divider',
                       }}
                     >
                       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.4 }}>
                         <TrendingUp size={15} color="#14B8A6" />
-                        <Typography variant="subtitle2" fontWeight={700} color="#14243A">
+                        <Typography variant="subtitle2" fontWeight={700} color={theme.palette.custom.heading}>
                           {tip.title}
                         </Typography>
                       </Box>
@@ -475,33 +488,29 @@ export default function DashboardPage() {
               }}
             >
               <Box>
-                <Typography variant="h6" sx={{ color: '#14243A', fontSize: '1.05rem' }}>
+                <Typography variant="h6" sx={{ color: theme.palette.custom.heading, fontSize: '1.05rem' }}>
                   Recent Assessment History
                 </Typography>
                 <Typography variant="caption" color="text.secondary">
                   Click any record to inspect its full demo eligibility breakdown
                 </Typography>
               </Box>
-              <Button
-                size="small"
-                endIcon={<ArrowRight size={15} />}
-                onClick={() => navigate('/history')}
-              >
+              <Button size="small" endIcon={<ArrowRight size={15} />} onClick={() => navigate('/history')}>
                 All Assessments
               </Button>
             </Box>
 
             <TableContainer>
               <Table size="small">
-                <TableHead sx={{ bgcolor: '#F8FAFC' }}>
+                <TableHead sx={{ bgcolor: theme.palette.custom.surfaceSubtle }}>
                   <TableRow>
-                    <TableCell sx={{ fontWeight: 700, color: '#475569' }}>ID</TableCell>
-                    <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Date</TableCell>
-                    <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Applicant</TableCell>
-                    <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Annual Income</TableCell>
-                    <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Demo Likelihood</TableCell>
-                    <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Status</TableCell>
-                    <TableCell align="right" sx={{ fontWeight: 700, color: '#475569' }}>
+                    <TableCell sx={{ fontWeight: 700, color: 'text.secondary' }}>ID</TableCell>
+                    <TableCell sx={{ fontWeight: 700, color: 'text.secondary' }}>Date</TableCell>
+                    <TableCell sx={{ fontWeight: 700, color: 'text.secondary' }}>Applicant</TableCell>
+                    <TableCell sx={{ fontWeight: 700, color: 'text.secondary' }}>Annual Income</TableCell>
+                    <TableCell sx={{ fontWeight: 700, color: 'text.secondary' }}>Demo Likelihood</TableCell>
+                    <TableCell sx={{ fontWeight: 700, color: 'text.secondary' }}>Status</TableCell>
+                    <TableCell align="right" sx={{ fontWeight: 700, color: 'text.secondary' }}>
                       Action
                     </TableCell>
                   </TableRow>
@@ -509,10 +518,13 @@ export default function DashboardPage() {
                 <TableBody>
                   {assessments.slice(0, 5).map((row) => (
                     <TableRow key={row.id} hover>
-                      <TableCell className="tabular-nums" sx={{ fontWeight: 600, color: '#14243A', whiteSpace: 'nowrap' }}>
+                      <TableCell
+                        className="tabular-nums"
+                        sx={{ fontWeight: 600, color: theme.palette.custom.heading, whiteSpace: 'nowrap' }}
+                      >
                         {row.id}
                       </TableCell>
-                      <TableCell className="tabular-nums" sx={{ color: '#64748B', whiteSpace: 'nowrap' }}>
+                      <TableCell className="tabular-nums" sx={{ color: 'text.secondary', whiteSpace: 'nowrap' }}>
                         {row.date}
                       </TableCell>
                       <TableCell>
@@ -526,7 +538,7 @@ export default function DashboardPage() {
                       <TableCell className="tabular-nums">
                         ₹{Number(row.annualIncome).toLocaleString('en-IN')}
                       </TableCell>
-                      <TableCell className="tabular-nums" sx={{ fontWeight: 700, color: '#14243A' }}>
+                      <TableCell className="tabular-nums" sx={{ fontWeight: 700, color: theme.palette.custom.heading }}>
                         {row.probability}%
                       </TableCell>
                       <TableCell>

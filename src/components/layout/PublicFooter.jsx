@@ -1,11 +1,23 @@
 import React from 'react';
-import { Box, Container, Divider, Grid, Typography } from '@mui/material';
+import { Box, Container, Divider, Grid, Typography, useTheme } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 import BrandLogo from '../common/BrandLogo';
 
 export default function PublicFooter() {
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
+
   return (
-    <Box component="footer" sx={{ bgcolor: '#14243A', color: '#CBD5E1', pt: 7, pb: 4 }}>
+    <Box
+      component="footer"
+      sx={{
+        bgcolor: isDark ? '#070D17' : '#14243A',
+        color: '#CBD5E1',
+        borderTop: isDark ? '1px solid #1E293B' : 'none',
+        pt: 7,
+        pb: 4,
+      }}
+    >
       <Container maxWidth="lg">
         <Grid container spacing={4}>
           <Grid size={{ xs: 12, md: 4 }}>

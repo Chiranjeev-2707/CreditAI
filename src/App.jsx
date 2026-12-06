@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Alert, CssBaseline, Snackbar, ThemeProvider } from '@mui/material';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import theme from './theme/theme';
+import { getDesignTheme } from './theme/theme';
 import { AppProvider, useApp } from './context/AppContext';
 import LandingPage from './pages/LandingPage';
 import LoginPage from './pages/LoginPage';
@@ -13,23 +13,27 @@ import EligibilityResultPage from './pages/EligibilityResultPage';
 import AssessmentHistoryPage from './pages/AssessmentHistoryPage';
 import ProfileSettingsPage from './pages/ProfileSettingsPage';
 
-function AppRoutes() {
-  const { snackbar, closeToast } = useApp();
+function AppShellRoot() {
+  const { themeMode, snackbar, closeToast } = useApp();
+  const activeTheme = useMemo(() => getDesignTheme(themeMode), [themeMode]);
 
   return (
-    <>
-      <Routes>
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
-        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
-        <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/assessment" element={<AssessmentFormPage />} />
-        <Route path="/result" element={<EligibilityResultPage />} />
-        <Route path="/history" element={<AssessmentHistoryPage />} />
-        <Route path="/profile" element={<ProfileSettingsPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+    <ThemeProvider theme={activeTheme}>
+      <CssBaseline />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/assessment" element={<AssessmentFormPage />} />
+          <Route path="/result" element={<EligibilityResultPage />} />
+          <Route path="/history" element={<AssessmentHistoryPage />} />
+          <Route path="/profile" element={<ProfileSettingsPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
 
       <Snackbar
         open={snackbar.open}
@@ -46,19 +50,14 @@ function AppRoutes() {
           {snackbar.message}
         </Alert>
       </Snackbar>
-    </>
+    </ThemeProvider>
   );
 }
 
 export default function App() {
   return (
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
-      <AppProvider>
-        <BrowserRouter>
-          <AppRoutes />
-        </BrowserRouter>
-      </AppProvider>
-    </ThemeProvider>
+    <AppProvider>
+      <AppShellRoot />
+    </AppProvider>
   );
 }

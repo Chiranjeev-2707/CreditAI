@@ -11,6 +11,7 @@ import {
   Container,
   Grid,
   Typography,
+  useTheme,
 } from '@mui/material';
 import {
   ArrowRight,
@@ -86,17 +87,20 @@ const USE_CASES = [
 
 export default function LandingPage() {
   const navigate = useNavigate();
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
   const [expandedFaq, setExpandedFaq] = useState('panel-0');
 
   return (
-    <Box sx={{ bgcolor: '#F6F8FC', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <Box sx={{ bgcolor: 'background.default', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <PublicNavbar />
 
       {/* Hero Section */}
       <Box
         sx={{
-          bgcolor: '#FFFFFF',
-          borderBottom: '1px solid #E2E8F0',
+          bgcolor: 'background.paper',
+          borderBottom: '1px solid',
+          borderColor: 'divider',
           pt: { xs: 6, md: 9 },
           pb: { xs: 7, md: 10 },
         }}
@@ -109,9 +113,9 @@ export default function LandingPage() {
                 size="small"
                 sx={{
                   mb: 2.5,
-                  bgcolor: '#EFF6FF',
-                  color: '#1D4ED8',
-                  border: '1px solid #BFDBFE',
+                  bgcolor: theme.palette.custom.infoBg,
+                  color: theme.palette.custom.accentBlue,
+                  border: `1px solid ${theme.palette.custom.infoBorder}`,
                   fontWeight: 600,
                 }}
               />
@@ -120,7 +124,7 @@ export default function LandingPage() {
                 sx={{
                   fontSize: { xs: '2.1rem', sm: '2.75rem', md: '3.1rem' },
                   lineHeight: 1.12,
-                  color: '#14243A',
+                  color: theme.palette.custom.heading,
                   mb: 2.25,
                 }}
               >
@@ -130,7 +134,7 @@ export default function LandingPage() {
                 variant="body1"
                 sx={{
                   fontSize: '1.05rem',
-                  color: '#475569',
+                  color: 'text.secondary',
                   lineHeight: 1.7,
                   mb: 3.5,
                   maxWidth: 540,
@@ -159,9 +163,12 @@ export default function LandingPage() {
                   sx={{
                     px: 3,
                     py: 1.35,
-                    borderColor: '#CBD5E1',
-                    color: '#14243A',
-                    '&:hover': { borderColor: '#14243A', bgcolor: '#F8FAFC' },
+                    borderColor: theme.palette.custom.borderStrong,
+                    color: theme.palette.custom.heading,
+                    '&:hover': {
+                      borderColor: theme.palette.custom.accentBlue,
+                      bgcolor: theme.palette.custom.surfaceSubtle,
+                    },
                   }}
                 >
                   Explore Demo Dashboard
@@ -175,8 +182,8 @@ export default function LandingPage() {
                   'Transparent Factor Insights',
                 ].map((item) => (
                   <Box key={item} sx={{ display: 'flex', alignItems: 'center', gap: 0.9 }}>
-                    <CheckCircle2 size={16} color="#059669" />
-                    <Typography variant="body2" sx={{ color: '#334155', fontWeight: 500 }}>
+                    <CheckCircle2 size={16} color={isDark ? '#10B981' : '#059669'} />
+                    <Typography variant="body2" sx={{ color: 'text.primary', fontWeight: 500 }}>
                       {item}
                     </Typography>
                   </Box>
@@ -190,9 +197,12 @@ export default function LandingPage() {
                   position: 'relative',
                   borderRadius: '12px',
                   overflow: 'hidden',
-                  border: '1px solid #E2E8F0',
-                  bgcolor: '#F8FAFC',
-                  boxShadow: '0 12px 32px rgba(20, 36, 58, 0.08)',
+                  border: '1px solid',
+                  borderColor: 'divider',
+                  bgcolor: theme.palette.custom.surfaceSubtle,
+                  boxShadow: isDark
+                    ? '0 16px 36px rgba(0, 0, 0, 0.45)'
+                    : '0 12px 32px rgba(20, 36, 58, 0.08)',
                 }}
               >
                 <Box
@@ -209,8 +219,9 @@ export default function LandingPage() {
                 <Box
                   sx={{
                     p: 2.25,
-                    bgcolor: '#FFFFFF',
-                    borderTop: '1px solid #E2E8F0',
+                    bgcolor: 'background.paper',
+                    borderTop: '1px solid',
+                    borderColor: 'divider',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
@@ -219,20 +230,22 @@ export default function LandingPage() {
                   }}
                 >
                   <Box>
-                    <Typography variant="caption" sx={{ color: '#64748B', fontWeight: 600, display: 'block' }}>
+                    <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600, display: 'block' }}>
                       SAMPLE DEMO ESTIMATE
                     </Typography>
-                    <Typography variant="subtitle2" sx={{ color: '#14243A', fontWeight: 700 }}>
+                    <Typography variant="subtitle2" sx={{ color: theme.palette.custom.heading, fontWeight: 700 }}>
                       Income-to-Obligation & Credit Profile Snapshot
                     </Typography>
                   </Box>
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                    <Chip
-                      label="86% Likely Approved"
-                      size="small"
-                      sx={{ bgcolor: '#ECFDF5', color: '#047857', border: '1px solid #A7F3D0' }}
-                    />
-                  </Box>
+                  <Chip
+                    label="86% Likely Approved"
+                    size="small"
+                    sx={{
+                      bgcolor: theme.palette.custom.successBg,
+                      color: theme.palette.custom.successText,
+                      border: `1px solid ${theme.palette.custom.successBorder}`,
+                    }}
+                  />
                 </Box>
               </Box>
             </Grid>
@@ -246,11 +259,14 @@ export default function LandingPage() {
           <Box sx={{ maxWidth: 620, mb: 5 }}>
             <Typography
               variant="overline"
-              sx={{ color: '#2563EB', fontWeight: 700, letterSpacing: '0.08em' }}
+              sx={{ color: theme.palette.custom.accentBlue, fontWeight: 700, letterSpacing: '0.08em' }}
             >
               HOW IT WORKS
             </Typography>
-            <Typography variant="h2" sx={{ fontSize: { xs: '1.75rem', md: '2.15rem' }, color: '#14243A', mt: 0.75 }}>
+            <Typography
+              variant="h2"
+              sx={{ fontSize: { xs: '1.75rem', md: '2.15rem' }, color: theme.palette.custom.heading, mt: 0.75 }}
+            >
               Four clear steps from profile input to actionable eligibility insight
             </Typography>
           </Box>
@@ -266,8 +282,8 @@ export default function LandingPage() {
                         fontFamily: "'Manrope', sans-serif",
                         fontSize: '0.85rem',
                         fontWeight: 800,
-                        color: '#2563EB',
-                        bgcolor: '#EFF6FF',
+                        color: theme.palette.custom.accentBlue,
+                        bgcolor: theme.palette.custom.infoBg,
                         display: 'inline-block',
                         px: 1.25,
                         py: 0.4,
@@ -277,10 +293,10 @@ export default function LandingPage() {
                     >
                       STEP {item.step}
                     </Typography>
-                    <Typography variant="h6" sx={{ fontSize: '1.05rem', color: '#14243A', mb: 1 }}>
+                    <Typography variant="h6" sx={{ fontSize: '1.05rem', color: theme.palette.custom.heading, mb: 1 }}>
                       {item.title}
                     </Typography>
-                    <Typography variant="body2" sx={{ color: '#64748B', lineHeight: 1.65 }}>
+                    <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.65 }}>
                       {item.description}
                     </Typography>
                   </CardContent>
@@ -292,16 +308,28 @@ export default function LandingPage() {
       </Box>
 
       {/* Features Section */}
-      <Box id="features" sx={{ py: { xs: 7, md: 9 }, bgcolor: '#FFFFFF', borderY: '1px solid #E2E8F0' }}>
+      <Box
+        id="features"
+        sx={{
+          py: { xs: 7, md: 9 },
+          bgcolor: 'background.paper',
+          borderTop: '1px solid',
+          borderBottom: '1px solid',
+          borderColor: 'divider',
+        }}
+      >
         <Container maxWidth="lg">
           <Box sx={{ maxWidth: 640, mb: 5 }}>
             <Typography
               variant="overline"
-              sx={{ color: '#0D9488', fontWeight: 700, letterSpacing: '0.08em' }}
+              sx={{ color: theme.palette.custom.accentTeal, fontWeight: 700, letterSpacing: '0.08em' }}
             >
               CORE CAPABILITIES
             </Typography>
-            <Typography variant="h2" sx={{ fontSize: { xs: '1.75rem', md: '2.15rem' }, color: '#14243A', mt: 0.75 }}>
+            <Typography
+              variant="h2"
+              sx={{ fontSize: { xs: '1.75rem', md: '2.15rem' }, color: theme.palette.custom.heading, mt: 0.75 }}
+            >
               Designed for clarity, fairness, and financial transparency
             </Typography>
           </Box>
@@ -311,14 +339,15 @@ export default function LandingPage() {
               const Icon = feat.icon;
               return (
                 <Grid key={feat.title} size={{ xs: 12, sm: 6, md: 4 }}>
-                  <Card sx={{ height: '100%', bgcolor: '#F8FAFC' }}>
+                  <Card sx={{ height: '100%', bgcolor: theme.palette.custom.surfaceSubtle }}>
                     <CardContent sx={{ p: 3 }}>
                       <Box
                         sx={{
                           width: 42,
                           height: 42,
                           borderRadius: '8px',
-                          bgcolor: '#14243A',
+                          bgcolor: isDark ? 'rgba(20, 184, 166, 0.14)' : '#14243A',
+                          border: isDark ? '1px solid rgba(20, 184, 166, 0.3)' : 'none',
                           color: '#14B8A6',
                           display: 'flex',
                           alignItems: 'center',
@@ -328,10 +357,10 @@ export default function LandingPage() {
                       >
                         <Icon size={20} />
                       </Box>
-                      <Typography variant="h6" sx={{ fontSize: '1.05rem', color: '#14243A', mb: 1 }}>
+                      <Typography variant="h6" sx={{ fontSize: '1.05rem', color: theme.palette.custom.heading, mb: 1 }}>
                         {feat.title}
                       </Typography>
-                      <Typography variant="body2" sx={{ color: '#475569', lineHeight: 1.65 }}>
+                      <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.65 }}>
                         {feat.desc}
                       </Typography>
                     </CardContent>
@@ -349,11 +378,14 @@ export default function LandingPage() {
           <Box sx={{ maxWidth: 620, mb: 5 }}>
             <Typography
               variant="overline"
-              sx={{ color: '#2563EB', fontWeight: 700, letterSpacing: '0.08em' }}
+              sx={{ color: theme.palette.custom.accentBlue, fontWeight: 700, letterSpacing: '0.08em' }}
             >
               WHO IT HELPS
             </Typography>
-            <Typography variant="h2" sx={{ fontSize: { xs: '1.75rem', md: '2.15rem' }, color: '#14243A', mt: 0.75 }}>
+            <Typography
+              variant="h2"
+              sx={{ fontSize: { xs: '1.75rem', md: '2.15rem' }, color: theme.palette.custom.heading, mt: 0.75 }}
+            >
               Built for every stage of credit readiness
             </Typography>
           </Box>
@@ -370,18 +402,18 @@ export default function LandingPage() {
                           sx={{
                             p: 1,
                             borderRadius: '8px',
-                            bgcolor: '#EFF6FF',
-                            color: '#2563EB',
+                            bgcolor: theme.palette.custom.infoBg,
+                            color: theme.palette.custom.accentBlue,
                             display: 'flex',
                           }}
                         >
                           <Icon size={20} />
                         </Box>
-                        <Typography variant="h6" sx={{ fontSize: '1.05rem', color: '#14243A' }}>
+                        <Typography variant="h6" sx={{ fontSize: '1.05rem', color: theme.palette.custom.heading }}>
                           {item.title}
                         </Typography>
                       </Box>
-                      <Typography variant="body2" sx={{ color: '#64748B', lineHeight: 1.7 }}>
+                      <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.7 }}>
                         {item.desc}
                       </Typography>
                     </CardContent>
@@ -394,7 +426,16 @@ export default function LandingPage() {
       </Box>
 
       {/* Security & Privacy */}
-      <Box id="security" sx={{ py: { xs: 7, md: 9 }, bgcolor: '#FFFFFF', borderY: '1px solid #E2E8F0' }}>
+      <Box
+        id="security"
+        sx={{
+          py: { xs: 7, md: 9 },
+          bgcolor: 'background.paper',
+          borderTop: '1px solid',
+          borderBottom: '1px solid',
+          borderColor: 'divider',
+        }}
+      >
         <Container maxWidth="lg">
           <Grid container spacing={5} sx={{ alignItems: 'center' }}>
             <Grid size={{ xs: 12, md: 5 }}>
@@ -405,7 +446,8 @@ export default function LandingPage() {
                 sx={{
                   width: '100%',
                   borderRadius: '10px',
-                  border: '1px solid #E2E8F0',
+                  border: '1px solid',
+                  borderColor: 'divider',
                   objectFit: 'cover',
                   objectPosition: 'center 22%',
                   height: { xs: 260, md: 340 },
@@ -416,14 +458,17 @@ export default function LandingPage() {
             <Grid size={{ xs: 12, md: 7 }}>
               <Typography
                 variant="overline"
-                sx={{ color: '#0D9488', fontWeight: 700, letterSpacing: '0.08em' }}
+                sx={{ color: theme.palette.custom.accentTeal, fontWeight: 700, letterSpacing: '0.08em' }}
               >
                 SECURITY & TRANSPARENCY
               </Typography>
-              <Typography variant="h2" sx={{ fontSize: { xs: '1.75rem', md: '2.1rem' }, color: '#14243A', mt: 0.75, mb: 2 }}>
+              <Typography
+                variant="h2"
+                sx={{ fontSize: { xs: '1.75rem', md: '2.1rem' }, color: theme.palette.custom.heading, mt: 0.75, mb: 2 }}
+              >
                 Privacy-first architecture with honest stage transparency
               </Typography>
-              <Typography variant="body1" sx={{ color: '#475569', lineHeight: 1.7, mb: 3 }}>
+              <Typography variant="body1" sx={{ color: 'text.secondary', lineHeight: 1.7, mb: 3 }}>
                 Financial applications demand clarity and trust. CreditAI never asks for bank
                 passwords, OTPs, or sensitive card numbers, and clearly marks demonstration estimates.
               </Typography>
@@ -448,14 +493,23 @@ export default function LandingPage() {
                   },
                 ].map((sec) => (
                   <Grid key={sec.title} size={{ xs: 12, sm: 6 }}>
-                    <Box sx={{ p: 2, borderRadius: '8px', bgcolor: '#F8FAFC', border: '1px solid #E2E8F0', height: '100%' }}>
+                    <Box
+                      sx={{
+                        p: 2,
+                        borderRadius: '8px',
+                        bgcolor: theme.palette.custom.surfaceSubtle,
+                        border: '1px solid',
+                        borderColor: 'divider',
+                        height: '100%',
+                      }}
+                    >
                       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.75 }}>
-                        <Lock size={15} color="#14243A" />
-                        <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#14243A' }}>
+                        <Lock size={15} color={theme.palette.custom.accentBlue} />
+                        <Typography variant="subtitle2" sx={{ fontWeight: 700, color: theme.palette.custom.heading }}>
                           {sec.title}
                         </Typography>
                       </Box>
-                      <Typography variant="caption" sx={{ color: '#64748B', lineHeight: 1.5, display: 'block' }}>
+                      <Typography variant="caption" sx={{ color: 'text.secondary', lineHeight: 1.5, display: 'block' }}>
                         {sec.desc}
                       </Typography>
                     </Box>
@@ -473,11 +527,14 @@ export default function LandingPage() {
           <Box sx={{ textAlign: 'center', mb: 5 }}>
             <Typography
               variant="overline"
-              sx={{ color: '#2563EB', fontWeight: 700, letterSpacing: '0.08em' }}
+              sx={{ color: theme.palette.custom.accentBlue, fontWeight: 700, letterSpacing: '0.08em' }}
             >
               FREQUENTLY ASKED QUESTIONS
             </Typography>
-            <Typography variant="h2" sx={{ fontSize: { xs: '1.75rem', md: '2.1rem' }, color: '#14243A', mt: 0.75 }}>
+            <Typography
+              variant="h2"
+              sx={{ fontSize: { xs: '1.75rem', md: '2.1rem' }, color: theme.palette.custom.heading, mt: 0.75 }}
+            >
               Everything you need to know about CreditAI
             </Typography>
           </Box>
@@ -493,19 +550,23 @@ export default function LandingPage() {
                   disableGutters
                   elevation={0}
                   sx={{
-                    border: '1px solid #E2E8F0',
+                    border: '1px solid',
+                    borderColor: 'divider',
                     borderRadius: '10px !important',
-                    bgcolor: '#FFFFFF',
+                    bgcolor: 'background.paper',
                     '&::before': { display: 'none' },
                   }}
                 >
-                  <AccordionSummary expandIcon={<ChevronDown size={18} color="#475569" />} sx={{ px: 2.5, py: 0.75 }}>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 600, color: '#14243A', fontSize: '0.97rem' }}>
+                  <AccordionSummary
+                    expandIcon={<ChevronDown size={18} color={theme.palette.text.secondary} />}
+                    sx={{ px: 2.5, py: 0.75 }}
+                  >
+                    <Typography variant="subtitle1" sx={{ fontWeight: 600, color: theme.palette.custom.heading, fontSize: '0.97rem' }}>
                       {faq.question}
                     </Typography>
                   </AccordionSummary>
                   <AccordionDetails sx={{ px: 2.5, pb: 2.5, pt: 0 }}>
-                    <Typography variant="body2" sx={{ color: '#475569', lineHeight: 1.7 }}>
+                    <Typography variant="body2" sx={{ color: 'text.secondary', lineHeight: 1.7 }}>
                       {faq.answer}
                     </Typography>
                   </AccordionDetails>
@@ -520,7 +581,8 @@ export default function LandingPage() {
               mt: 7,
               p: { xs: 3.5, md: 5 },
               borderRadius: '12px',
-              bgcolor: '#14243A',
+              bgcolor: isDark ? '#111C2E' : '#14243A',
+              border: isDark ? `1px solid ${theme.palette.custom.borderStrong}` : 'none',
               color: '#FFFFFF',
               display: 'flex',
               flexDirection: { xs: 'column', md: 'row' },

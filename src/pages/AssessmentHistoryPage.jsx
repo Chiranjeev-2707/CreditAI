@@ -21,6 +21,7 @@ import {
   TableRow,
   TextField,
   Typography,
+  useTheme,
 } from '@mui/material';
 import { Eye, PlusCircle, RotateCcw, Search } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -31,6 +32,8 @@ import { useApp } from '../context/AppContext';
 
 export default function AssessmentHistoryPage() {
   const navigate = useNavigate();
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
   const { assessments, selectResultById } = useApp();
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -95,7 +98,7 @@ export default function AssessmentHistoryPage() {
                     input: {
                       startAdornment: (
                         <InputAdornment position="start">
-                          <Search size={16} color="#64748B" />
+                          <Search size={16} color={theme.palette.text.secondary} />
                         </InputAdornment>
                       ),
                     },
@@ -131,12 +134,7 @@ export default function AssessmentHistoryPage() {
               </Grid>
 
               <Grid size={{ xs: 12, md: 1.5 }} sx={{ display: 'flex', justifyContent: { md: 'flex-end' } }}>
-                <Button
-                  variant="outlined"
-                  fullWidth
-                  startIcon={<RotateCcw size={15} />}
-                  onClick={handleResetFilters}
-                >
+                <Button variant="outlined" fullWidth startIcon={<RotateCcw size={15} />} onClick={handleResetFilters}>
                   Reset
                 </Button>
               </Grid>
@@ -154,10 +152,11 @@ export default function AssessmentHistoryPage() {
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                borderBottom: '1px solid #E2E8F0',
+                borderBottom: '1px solid',
+                borderColor: 'divider',
               }}
             >
-              <Typography variant="subtitle1" fontWeight={700} color="#14243A">
+              <Typography variant="subtitle1" fontWeight={700} color={theme.palette.custom.heading}>
                 {filtered.length} {filtered.length === 1 ? 'Assessment' : 'Assessments'} Found
               </Typography>
               <Button
@@ -173,7 +172,7 @@ export default function AssessmentHistoryPage() {
 
             {filtered.length === 0 ? (
               <Box sx={{ p: 6, textAlign: 'center' }}>
-                <Typography variant="h6" color="#14243A" sx={{ mb: 1 }}>
+                <Typography variant="h6" color={theme.palette.custom.heading} sx={{ mb: 1 }}>
                   No matching assessments found
                 </Typography>
                 <Typography variant="body2" color="text.secondary" sx={{ mb: 2.5 }}>
@@ -186,17 +185,17 @@ export default function AssessmentHistoryPage() {
             ) : (
               <TableContainer>
                 <Table>
-                  <TableHead sx={{ bgcolor: '#F8FAFC' }}>
+                  <TableHead sx={{ bgcolor: theme.palette.custom.surfaceSubtle }}>
                     <TableRow>
-                      <TableCell sx={{ fontWeight: 700, color: '#475569' }}>ID</TableCell>
-                      <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Date</TableCell>
-                      <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Applicant</TableCell>
-                      <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Annual Income</TableCell>
-                      <TableCell sx={{ fontWeight: 700, color: '#475569', minWidth: 160 }}>
+                      <TableCell sx={{ fontWeight: 700, color: 'text.secondary' }}>ID</TableCell>
+                      <TableCell sx={{ fontWeight: 700, color: 'text.secondary' }}>Date</TableCell>
+                      <TableCell sx={{ fontWeight: 700, color: 'text.secondary' }}>Applicant</TableCell>
+                      <TableCell sx={{ fontWeight: 700, color: 'text.secondary' }}>Annual Income</TableCell>
+                      <TableCell sx={{ fontWeight: 700, color: 'text.secondary', minWidth: 160 }}>
                         Demo Likelihood
                       </TableCell>
-                      <TableCell sx={{ fontWeight: 700, color: '#475569' }}>Status</TableCell>
-                      <TableCell align="right" sx={{ fontWeight: 700, color: '#475569' }}>
+                      <TableCell sx={{ fontWeight: 700, color: 'text.secondary' }}>Status</TableCell>
+                      <TableCell align="right" sx={{ fontWeight: 700, color: 'text.secondary' }}>
                         Actions
                       </TableCell>
                     </TableRow>
@@ -205,20 +204,29 @@ export default function AssessmentHistoryPage() {
                     {filtered.map((row) => {
                       const barColor =
                         row.probability >= 72
-                          ? '#059669'
+                          ? isDark
+                            ? '#10B981'
+                            : '#059669'
                           : row.probability >= 48
-                            ? '#D97706'
-                            : '#DC2626';
+                            ? isDark
+                              ? '#F59E0B'
+                              : '#D97706'
+                            : isDark
+                              ? '#EF4444'
+                              : '#DC2626';
                       return (
                         <TableRow key={row.id} hover>
-                          <TableCell className="tabular-nums" sx={{ fontWeight: 600, color: '#14243A', whiteSpace: 'nowrap' }}>
+                          <TableCell
+                            className="tabular-nums"
+                            sx={{ fontWeight: 600, color: theme.palette.custom.heading, whiteSpace: 'nowrap' }}
+                          >
                             {row.id}
                           </TableCell>
-                          <TableCell className="tabular-nums" sx={{ color: '#64748B', whiteSpace: 'nowrap' }}>
+                          <TableCell className="tabular-nums" sx={{ color: 'text.secondary', whiteSpace: 'nowrap' }}>
                             {row.date}
                           </TableCell>
                           <TableCell>
-                            <Typography variant="body2" fontWeight={600} color="#1E293B">
+                            <Typography variant="body2" fontWeight={600} color="text.primary">
                               {row.applicantName}
                             </Typography>
                             <Typography variant="caption" color="text.secondary">
@@ -237,7 +245,7 @@ export default function AssessmentHistoryPage() {
                                   flexGrow: 1,
                                   height: 6,
                                   borderRadius: 3,
-                                  bgcolor: '#E2E8F0',
+                                  bgcolor: theme.palette.custom.border,
                                   '& .MuiLinearProgress-bar': { bgcolor: barColor, borderRadius: 3 },
                                 }}
                               />
@@ -260,7 +268,11 @@ export default function AssessmentHistoryPage() {
                               >
                                 Quick View
                               </Button>
-                              <Button size="small" onClick={() => handleViewFullReport(row.id)} sx={{ whiteSpace: 'nowrap' }}>
+                              <Button
+                                size="small"
+                                onClick={() => handleViewFullReport(row.id)}
+                                sx={{ whiteSpace: 'nowrap' }}
+                              >
                                 Full Report
                               </Button>
                             </Box>
@@ -280,13 +292,13 @@ export default function AssessmentHistoryPage() {
       <Dialog open={Boolean(selectedDetail)} onClose={() => setSelectedDetail(null)} maxWidth="sm" fullWidth>
         {selectedDetail && (
           <>
-            <DialogTitle sx={{ fontWeight: 700, color: '#14243A' }}>
+            <DialogTitle sx={{ fontWeight: 700, color: theme.palette.custom.heading }}>
               Assessment {selectedDetail.id} — {selectedDetail.applicantName}
             </DialogTitle>
             <DialogContent dividers>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
                 <StatusBadge status={selectedDetail.status} size="medium" />
-                <Typography className="tabular-nums" variant="h5" fontWeight={800} color="#14243A">
+                <Typography className="tabular-nums" variant="h5" fontWeight={800} color={theme.palette.custom.heading}>
                   {selectedDetail.probability}% Demo Likelihood
                 </Typography>
               </Box>

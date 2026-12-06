@@ -13,14 +13,17 @@ import {
   Link,
   TextField,
   Typography,
+  useTheme,
 } from '@mui/material';
 import { ArrowLeft, CheckCircle2, Eye, EyeOff, Lock, Mail, User } from 'lucide-react';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import BrandLogo from '../components/common/BrandLogo';
+import ThemeToggleButton from '../components/common/ThemeToggleButton';
 import { useApp } from '../context/AppContext';
 
 export default function RegisterPage() {
   const navigate = useNavigate();
+  const theme = useTheme();
   const { registerDemo } = useApp();
   const [form, setForm] = useState({
     fullName: '',
@@ -68,12 +71,13 @@ export default function RegisterPage() {
   };
 
   return (
-    <Box sx={{ minHeight: '100vh', display: 'flex', bgcolor: '#F6F8FC' }}>
+    <Box sx={{ minHeight: '100vh', display: 'flex', bgcolor: 'background.default' }}>
       <Box
         sx={{
           display: { xs: 'none', md: 'flex' },
           width: '44%',
-          bgcolor: '#14243A',
+          bgcolor: theme.palette.custom.sidebarBg,
+          borderRight: theme.palette.mode === 'dark' ? `1px solid ${theme.palette.custom.border}` : 'none',
           color: '#FFFFFF',
           p: 5,
           flexDirection: 'column',
@@ -123,24 +127,27 @@ export default function RegisterPage() {
         }}
       >
         <Box sx={{ width: '100%', maxWidth: 460 }}>
-          <Button
-            component={RouterLink}
-            to="/"
-            startIcon={<ArrowLeft size={16} />}
-            sx={{ mb: 2.5, color: '#475569', px: 0 }}
-          >
-            Back to Homepage
-          </Button>
+          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2.5 }}>
+            <Button
+              component={RouterLink}
+              to="/"
+              startIcon={<ArrowLeft size={16} />}
+              sx={{ color: 'text.secondary', px: 0 }}
+            >
+              Back to Homepage
+            </Button>
+            <ThemeToggleButton />
+          </Box>
 
           <Card>
             <CardContent sx={{ p: { xs: 3, sm: 4 } }}>
               <Box sx={{ display: { xs: 'block', md: 'none' }, mb: 2 }}>
-                <BrandLogo />
+                <BrandLogo variant="auto" />
               </Box>
-              <Typography variant="h4" sx={{ fontSize: '1.55rem', color: '#14243A' }}>
+              <Typography variant="h4" sx={{ fontSize: '1.55rem', color: theme.palette.custom.heading }}>
                 Create your account
               </Typography>
-              <Typography variant="body2" sx={{ color: '#64748B', mt: 0.75, mb: 2.5 }}>
+              <Typography variant="body2" sx={{ color: 'text.secondary', mt: 0.75, mb: 2.5 }}>
                 Set up a local demo profile to explore CreditAI features.
               </Typography>
 
@@ -160,7 +167,7 @@ export default function RegisterPage() {
                     input: {
                       startAdornment: (
                         <InputAdornment position="start">
-                          <User size={16} color="#64748B" />
+                          <User size={16} color={theme.palette.text.secondary} />
                         </InputAdornment>
                       ),
                     },
@@ -179,7 +186,7 @@ export default function RegisterPage() {
                     input: {
                       startAdornment: (
                         <InputAdornment position="start">
-                          <Mail size={16} color="#64748B" />
+                          <Mail size={16} color={theme.palette.text.secondary} />
                         </InputAdornment>
                       ),
                     },
@@ -197,7 +204,7 @@ export default function RegisterPage() {
                     input: {
                       startAdornment: (
                         <InputAdornment position="start">
-                          <Lock size={16} color="#64748B" />
+                          <Lock size={16} color={theme.palette.text.secondary} />
                         </InputAdornment>
                       ),
                       endAdornment: (
@@ -227,7 +234,7 @@ export default function RegisterPage() {
                     input: {
                       startAdornment: (
                         <InputAdornment position="start">
-                          <Lock size={16} color="#64748B" />
+                          <Lock size={16} color={theme.palette.text.secondary} />
                         </InputAdornment>
                       ),
                     },
@@ -257,13 +264,13 @@ export default function RegisterPage() {
                 </Button>
               </Box>
 
-              <Typography variant="body2" sx={{ mt: 3, textAlign: 'center', color: '#64748B' }}>
+              <Typography variant="body2" sx={{ mt: 3, textAlign: 'center', color: 'text.secondary' }}>
                 Already have an account?{' '}
                 <Link
                   component={RouterLink}
                   to="/login"
                   underline="hover"
-                  sx={{ color: '#2563EB', fontWeight: 600 }}
+                  sx={{ color: theme.palette.custom.accentBlue, fontWeight: 600 }}
                 >
                   Sign in
                 </Link>

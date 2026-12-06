@@ -20,6 +20,7 @@ import {
   TextField,
   Tooltip,
   Typography,
+  useTheme,
 } from '@mui/material';
 import {
   ArrowLeft,
@@ -84,7 +85,7 @@ function FieldLabelWithTip({ label, tip }) {
       <span>{label}</span>
       {tip && (
         <Tooltip title={tip} arrow placement="top">
-          <Box component="span" sx={{ display: 'inline-flex', color: '#64748B', cursor: 'help' }}>
+          <Box component="span" sx={{ display: 'inline-flex', color: 'text.secondary', cursor: 'help' }}>
             <Info size={14} />
           </Box>
         </Tooltip>
@@ -95,6 +96,7 @@ function FieldLabelWithTip({ label, tip }) {
 
 export default function AssessmentFormPage() {
   const navigate = useNavigate();
+  const theme = useTheme();
   const { addAssessmentResult, showToast } = useApp();
 
   const [activeStep, setActiveStep] = useState(0);
@@ -234,19 +236,17 @@ export default function AssessmentFormPage() {
               }}
             >
               <Box>
-                <Typography variant="caption" sx={{ color: '#2563EB', fontWeight: 700, letterSpacing: '0.06em' }}>
+                <Typography
+                  variant="caption"
+                  sx={{ color: theme.palette.custom.accentBlue, fontWeight: 700, letterSpacing: '0.06em' }}
+                >
                   STEP {activeStep + 1} OF {STEPS.length} • {progressPct}% COMPLETE
                 </Typography>
-                <Typography variant="h5" sx={{ color: '#14243A', mt: 0.4 }}>
+                <Typography variant="h5" sx={{ color: theme.palette.custom.heading, mt: 0.4 }}>
                   {STEPS[activeStep]}
                 </Typography>
               </Box>
-              <Button
-                variant="outlined"
-                size="small"
-                startIcon={<Sparkles size={15} />}
-                onClick={handleFillSample}
-              >
+              <Button variant="outlined" size="small" startIcon={<Sparkles size={15} />} onClick={handleFillSample}>
                 Fill Sample Profile
               </Button>
             </Box>
@@ -257,7 +257,7 @@ export default function AssessmentFormPage() {
               sx={{
                 height: 6,
                 borderRadius: 3,
-                bgcolor: '#E2E8F0',
+                bgcolor: theme.palette.custom.border,
                 mb: 3,
                 '& .MuiLinearProgress-bar': { bgcolor: '#2563EB', borderRadius: 3 },
               }}
@@ -605,13 +605,14 @@ export default function AssessmentFormPage() {
                         sx={{
                           p: 2.25,
                           borderRadius: '8px',
-                          bgcolor: '#F8FAFC',
-                          border: '1px solid #E2E8F0',
+                          bgcolor: theme.palette.custom.surfaceSubtle,
+                          border: '1px solid',
+                          borderColor: 'divider',
                           height: '100%',
                         }}
                       >
                         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}>
-                          <Typography variant="subtitle2" fontWeight={700} color="#14243A">
+                          <Typography variant="subtitle2" fontWeight={700} color={theme.palette.custom.heading}>
                             {section.title}
                           </Typography>
                           <Button
@@ -630,7 +631,7 @@ export default function AssessmentFormPage() {
                               <Typography variant="caption" color="text.secondary" display="block">
                                 {k}
                               </Typography>
-                              <Typography variant="body2" fontWeight={600} color="#1E293B">
+                              <Typography variant="body2" fontWeight={600} color="text.primary">
                                 {v}
                               </Typography>
                             </Box>
@@ -645,8 +646,8 @@ export default function AssessmentFormPage() {
                   sx={{
                     p: 2.25,
                     borderRadius: '8px',
-                    bgcolor: '#EFF6FF',
-                    border: '1px solid #BFDBFE',
+                    bgcolor: theme.palette.custom.infoBg,
+                    border: `1px solid ${theme.palette.custom.infoBorder}`,
                   }}
                 >
                   <FormControlLabel
@@ -657,7 +658,7 @@ export default function AssessmentFormPage() {
                       />
                     }
                     label={
-                      <Typography variant="body2" color="#1E293B">
+                      <Typography variant="body2" color="text.primary">
                         I understand that this assessment generates a <strong>frontend demonstration estimate</strong>{' '}
                         and is not an official ML prediction or bank credit approval decision.
                       </Typography>
@@ -681,12 +682,7 @@ export default function AssessmentFormPage() {
               </Button>
 
               {activeStep < STEPS.length - 1 ? (
-                <Button
-                  variant="contained"
-                  color="secondary"
-                  endIcon={<ArrowRight size={16} />}
-                  onClick={handleNext}
-                >
+                <Button variant="contained" color="secondary" endIcon={<ArrowRight size={16} />} onClick={handleNext}>
                   Continue
                 </Button>
               ) : (
@@ -696,11 +692,7 @@ export default function AssessmentFormPage() {
                   size="large"
                   disabled={submitting}
                   startIcon={
-                    submitting ? (
-                      <CircularProgress size={16} color="inherit" />
-                    ) : (
-                      <CheckCircle2 size={17} />
-                    )
+                    submitting ? <CircularProgress size={16} color="inherit" /> : <CheckCircle2 size={17} />
                   }
                   onClick={handleSubmit}
                 >

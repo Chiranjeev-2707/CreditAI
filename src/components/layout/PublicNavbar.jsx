@@ -10,10 +10,12 @@ import {
   ListItemButton,
   ListItemText,
   Toolbar,
+  useTheme,
 } from '@mui/material';
 import { Menu as MenuIcon, X, ArrowRight } from 'lucide-react';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import BrandLogo from '../common/BrandLogo';
+import ThemeToggleButton from '../common/ThemeToggleButton';
 
 const NAV_LINKS = [
   { label: 'How It Works', href: '#how-it-works' },
@@ -25,6 +27,7 @@ const NAV_LINKS = [
 export default function PublicNavbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const navigate = useNavigate();
+  const theme = useTheme();
 
   const handleAnchor = (href) => {
     setDrawerOpen(false);
@@ -40,10 +43,11 @@ export default function PublicNavbar() {
         position="sticky"
         elevation={0}
         sx={{
-          bgcolor: 'rgba(255, 255, 255, 0.94)',
+          bgcolor: theme.palette.custom.navGlassBg,
           backdropFilter: 'blur(8px)',
-          borderBottom: '1px solid #E2E8F0',
-          color: '#1E293B',
+          borderBottom: '1px solid',
+          borderColor: 'divider',
+          color: 'text.primary',
         }}
       >
         <Container maxWidth="lg">
@@ -53,7 +57,7 @@ export default function PublicNavbar() {
               to="/"
               sx={{ textDecoration: 'none', display: 'flex', alignItems: 'center' }}
             >
-              <BrandLogo variant="light" />
+              <BrandLogo variant="auto" />
             </Box>
 
             <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 3.5 }}>
@@ -68,11 +72,11 @@ export default function PublicNavbar() {
                   }}
                   sx={{
                     textDecoration: 'none',
-                    color: '#475569',
+                    color: 'text.secondary',
                     fontSize: '0.92rem',
                     fontWeight: 500,
                     transition: 'color 0.15s ease',
-                    '&:hover': { color: '#14243A' },
+                    '&:hover': { color: theme.palette.custom.heading },
                   }}
                 >
                   {item.label}
@@ -81,11 +85,12 @@ export default function PublicNavbar() {
             </Box>
 
             <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 1.25 }}>
+              <ThemeToggleButton />
               <Button
                 component={RouterLink}
                 to="/login"
                 variant="text"
-                sx={{ color: '#14243A', fontWeight: 600 }}
+                sx={{ color: theme.palette.custom.heading, fontWeight: 600 }}
               >
                 Sign In
               </Button>
@@ -93,7 +98,10 @@ export default function PublicNavbar() {
                 component={RouterLink}
                 to="/dashboard"
                 variant="outlined"
-                sx={{ borderColor: '#CBD5E1', color: '#14243A' }}
+                sx={{
+                  borderColor: theme.palette.custom.borderStrong,
+                  color: theme.palette.custom.heading,
+                }}
               >
                 Dashboard
               </Button>
@@ -107,21 +115,33 @@ export default function PublicNavbar() {
               </Button>
             </Box>
 
-            <IconButton
-              aria-label="Open navigation menu"
-              onClick={() => setDrawerOpen(true)}
-              sx={{ display: { xs: 'flex', md: 'none' }, color: '#14243A' }}
-            >
-              <MenuIcon size={22} />
-            </IconButton>
+            <Box sx={{ display: { xs: 'flex', md: 'none' }, alignItems: 'center', gap: 1 }}>
+              <ThemeToggleButton />
+              <IconButton
+                aria-label="Open navigation menu"
+                onClick={() => setDrawerOpen(true)}
+                sx={{ color: theme.palette.custom.heading }}
+              >
+                <MenuIcon size={22} />
+              </IconButton>
+            </Box>
           </Toolbar>
         </Container>
       </AppBar>
 
       <Drawer anchor="right" open={drawerOpen} onClose={() => setDrawerOpen(false)}>
-        <Box sx={{ width: 280, p: 2.5, display: 'flex', flexDirection: 'column', height: '100%' }}>
+        <Box
+          sx={{
+            width: 280,
+            p: 2.5,
+            display: 'flex',
+            flexDirection: 'column',
+            height: '100%',
+            bgcolor: 'background.paper',
+          }}
+        >
           <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
-            <BrandLogo size="small" />
+            <BrandLogo variant="auto" size="small" />
             <IconButton onClick={() => setDrawerOpen(false)} aria-label="Close navigation menu">
               <X size={20} />
             </IconButton>

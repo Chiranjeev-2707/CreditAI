@@ -1,8 +1,10 @@
 import React from 'react';
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, useTheme } from '@mui/material';
 
-export default function BrandLogo({ variant = 'light', size = 'medium' }) {
-  const isDarkBg = variant === 'dark';
+export default function BrandLogo({ variant = 'auto', size = 'medium' }) {
+  const theme = useTheme();
+  const isDarkBg =
+    variant === 'dark' || (variant === 'auto' && theme.palette.mode === 'dark');
   const iconSize = size === 'small' ? 28 : 34;
   const fontSize = size === 'small' ? '1.05rem' : '1.25rem';
 

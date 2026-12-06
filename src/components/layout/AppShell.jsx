@@ -16,6 +16,7 @@ import {
   MenuItem,
   Toolbar,
   Typography,
+  useTheme,
 } from '@mui/material';
 import {
   LayoutDashboard,
@@ -31,6 +32,7 @@ import {
 } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import BrandLogo from '../common/BrandLogo';
+import ThemeToggleButton from '../common/ThemeToggleButton';
 import { useApp } from '../../context/AppContext';
 
 const DRAWER_WIDTH = 256;
@@ -48,6 +50,8 @@ export default function AppShell({ title, subtitle, children }) {
   const [anchorEl, setAnchorEl] = useState(null);
   const location = useLocation();
   const navigate = useNavigate();
+  const theme = useTheme();
+  const isDark = theme.palette.mode === 'dark';
   const { user, logoutDemo } = useApp();
 
   const initials = user.fullName
@@ -74,8 +78,9 @@ export default function AppShell({ title, subtitle, children }) {
         height: '100%',
         display: 'flex',
         flexDirection: 'column',
-        bgcolor: '#14243A',
+        bgcolor: theme.palette.custom.sidebarBg,
         color: '#E2E8F0',
+        borderRight: isDark ? `1px solid ${theme.palette.custom.border}` : 'none',
       }}
     >
       <Box
@@ -198,7 +203,7 @@ export default function AppShell({ title, subtitle, children }) {
   );
 
   return (
-    <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: '#F6F8FC' }}>
+    <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: 'background.default' }}>
       <Box component="nav" sx={{ width: { lg: DRAWER_WIDTH }, flexShrink: { lg: 0 } }}>
         <Drawer
           variant="temporary"
@@ -230,9 +235,10 @@ export default function AppShell({ title, subtitle, children }) {
           elevation={0}
           className="no-print"
           sx={{
-            bgcolor: '#FFFFFF',
-            color: '#1E293B',
-            borderBottom: '1px solid #E2E8F0',
+            bgcolor: 'background.paper',
+            color: 'text.primary',
+            borderBottom: '1px solid',
+            borderColor: 'divider',
           }}
         >
           <Toolbar sx={{ minHeight: 68, px: { xs: 2, sm: 3.5 }, justifyContent: 'space-between', gap: 2 }}>
@@ -240,7 +246,7 @@ export default function AppShell({ title, subtitle, children }) {
               <IconButton
                 aria-label="Open sidebar"
                 onClick={() => setMobileOpen(true)}
-                sx={{ display: { lg: 'none' }, color: '#14243A' }}
+                sx={{ display: { lg: 'none' }, color: theme.palette.custom.heading }}
               >
                 <MenuIcon size={22} />
               </IconButton>
@@ -248,27 +254,32 @@ export default function AppShell({ title, subtitle, children }) {
                 <Typography
                   variant="h6"
                   noWrap
-                  sx={{ fontSize: { xs: '1rem', sm: '1.125rem' }, fontWeight: 700, color: '#14243A' }}
+                  sx={{
+                    fontSize: { xs: '1rem', sm: '1.125rem' },
+                    fontWeight: 700,
+                    color: theme.palette.custom.heading,
+                  }}
                 >
                   {title}
                 </Typography>
                 {subtitle && (
-                  <Typography variant="caption" noWrap sx={{ color: '#64748B', display: { xs: 'none', sm: 'block' } }}>
+                  <Typography variant="caption" noWrap sx={{ color: 'text.secondary', display: { xs: 'none', sm: 'block' } }}>
                     {subtitle}
                   </Typography>
                 )}
               </Box>
             </Box>
 
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
+              <ThemeToggleButton />
               <Chip
                 label="Demo Environment"
                 size="small"
                 sx={{
                   display: { xs: 'none', md: 'inline-flex' },
-                  bgcolor: '#F1F5F9',
-                  color: '#475569',
-                  border: '1px solid #CBD5E1',
+                  bgcolor: theme.palette.custom.surfaceSubtle,
+                  color: 'text.secondary',
+                  border: `1px solid ${theme.palette.custom.borderStrong}`,
                   fontSize: '0.72rem',
                 }}
               />
@@ -291,7 +302,7 @@ export default function AppShell({ title, subtitle, children }) {
                   sx={{
                     width: 36,
                     height: 36,
-                    bgcolor: '#14243A',
+                    bgcolor: isDark ? '#2563EB' : '#14243A',
                     color: '#FFFFFF',
                     fontSize: '0.85rem',
                     fontWeight: 700,
@@ -333,7 +344,7 @@ export default function AppShell({ title, subtitle, children }) {
                   Assessment History
                 </MenuItem>
                 <Divider />
-                <MenuItem onClick={handleLogout} sx={{ color: '#DC2626' }}>
+                <MenuItem onClick={handleLogout} sx={{ color: 'error.main' }}>
                   Sign Out
                 </MenuItem>
               </Menu>
